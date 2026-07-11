@@ -1,0 +1,9 @@
+torch
+transformers
+openai-whisper
+soundfile
+numpy
+
+# Optional backends (install if you want them in the race):
+#   TTS          # Coqui, enables XTTS v2 voice cloning
+#   piper-tts    # Piper offline single-speaker voices

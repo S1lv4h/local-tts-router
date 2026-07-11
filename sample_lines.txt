@@ -1,0 +1,6 @@
+# lang<TAB>text   -- neutral, public-domain sentences (no proprietary data)
+en	The quick brown fox jumps over the lazy dog.
+en	Please leave your message after the tone.
+es	El rápido zorro marrón salta sobre el perro perezoso.
+fr	Le vif renard brun saute par-dessus le chien paresseux.
+de	Der schnelle braune Fuchs springt über den faulen Hund.

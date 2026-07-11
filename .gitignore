@@ -1,0 +1,9 @@
+out/
+*.wav
+*.onnx
+__pycache__/
+*.pyc
+.venv/
+venv/
+models/
+.DS_Store

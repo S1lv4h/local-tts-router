@@ -19,6 +19,9 @@ class TTSBackend(abc.ABC):
     def available(self) -> bool:
         return True
 
+    def supports(self, lang: str) -> bool:
+        return True
+
 
 class MMSBackend(TTSBackend):
     """Meta MMS-TTS via HuggingFace transformers.
@@ -54,6 +57,8 @@ class MMSBackend(TTSBackend):
     def synth(self, text, out_path, lang="eng", seed=None):
         import torch
         import soundfile as sf
+        if seed is not None:
+            torch.manual_seed(seed)  # VITS is stochastic; seeds give distinct candidates
         model, tok, dev = self._model(lang)
         inputs = tok(text, return_tensors="pt").to(dev)
         with torch.no_grad():
@@ -120,3 +125,39 @@ class XTTSCloneBackend(TTSBackend):
         tts = self._load()
         tts.tts_to_file(text=text, file_path=out_path,
                         language=lang, speaker_wav=self.speaker_wav)
+
+
+class CoquiBackend(TTSBackend):
+    """Coqui TTS single-speaker model (no reference audio, no license prompt).
+
+    Language-specific, so it only enters the race for its own language.
+    """
+    name = "coqui"
+
+    def __init__(self, model: str = "tts_models/en/ljspeech/vits",
+                 lang: str = "en", device: str | None = None):
+        self.model_name = model
+        self.lang = lang
+        self.device = device
+        self._tts = None
+
+    def available(self) -> bool:
+        try:
+            import TTS  # noqa: F401
+            return True
+        except Exception:
+            return False
+
+    def supports(self, lang: str) -> bool:
+        return lang == self.lang
+
+    def _load(self):
+        if self._tts is None:
+            import torch
+            from TTS.api import TTS
+            dev = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
+            self._tts = TTS(self.model_name).to(dev)
+        return self._tts
+
+    def synth(self, text, out_path, lang="en", seed=None):
+        self._load().tts_to_file(text=text, file_path=out_path)

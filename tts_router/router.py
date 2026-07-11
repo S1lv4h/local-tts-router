@@ -45,7 +45,8 @@ class TTSRouter:
         out_dir = out_dir or tempfile.mkdtemp()
         os.makedirs(out_dir, exist_ok=True)
         cands: list[Candidate] = []
-        for b in self.backends:
+        applicable = [b for b in self.backends if b.supports(lang)]
+        for b in applicable:
             for s in range(self.n):
                 wav = os.path.join(out_dir, f"{b.name}_seed{s}.wav")
                 try:

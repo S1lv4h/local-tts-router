@@ -49,22 +49,33 @@ pip install -r requirements.txt
 python examples/run.py
 ```
 
-Out of the box it uses **MMS-TTS** (Meta, ~1,100 languages, no reference audio).
-Add more engines to the race by editing `examples/run.py`:
+Out of the box it runs **MMS-TTS** (Meta, ~1,100 languages, no reference audio)
+with **best-of-3** candidates per line. Add more engines to the race by editing
+`examples/run.py`:
 
 ```python
-backends.append(PiperBackend("/path/to/voice.onnx"))                 # offline single-speaker
+backends.append(CoquiBackend())                                     # English specialist
+backends.append(PiperBackend("/path/to/voice.onnx"))                # offline single-speaker
 backends.append(XTTSCloneBackend("/path/to/your_consented_ref.wav")) # zero-shot cloning
 ```
 
-Example output:
+Real output (5 public-domain lines, en / es / fr / de):
 
 ```
-backends in the race: ['mms', 'piper']
+backends in the race: ['mms']
 [en] 'The quick brown fox jumps over the lazy dog.'
-  winner: piper (CER 0.02)   scoreboard: piper:0.02  mms:0.06
-  -> out/line0/piper_seed0.wav
+  winner: mms (CER 0.00)   scoreboard: mms:0.00  mms:0.00  mms:0.07
+[es] 'El rápido zorro marrón salta sobre el perro perezoso.'
+  winner: mms (CER 0.02)   scoreboard: mms:0.02  mms:0.04  mms:0.08
+[fr] 'Le vif renard brun saute par-dessus le chien paresseux.'
+  winner: mms (CER 0.21)   scoreboard: mms:0.21  mms:0.28  mms:0.28
+[de] 'Der schnelle braune Fuchs springt über den faulen Hund.'
+  winner: mms (CER 0.02)   scoreboard: mms:0.02  mms:0.02  mms:0.04
 ```
+
+The best-of-N is doing real work: on the Spanish and French lines it discards the
+weaker candidates and keeps the lowest-CER one. Adding a second engine is a
+one-line change, and it joins the same race and scoreboard.
 
 ## Notes
 

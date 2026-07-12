@@ -2,6 +2,8 @@
 
 **Local, multi-model text-to-speech with automated round-trip quality gating.**
 
+[![CI](https://github.com/S1lv4h/local-tts-router/actions/workflows/ci.yml/badge.svg)](https://github.com/S1lv4h/local-tts-router/actions/workflows/ci.yml)
+
 Runs several open-source TTS models fully offline, generates best-of-N candidates
 per line, scores every candidate with a language-agnostic quality judge
 (synthesize → transcribe → character error rate), and automatically keeps the

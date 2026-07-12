@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-tts-router"
+version = "0.1.0"
+description = "Local multi-model TTS with automated round-trip CER quality gating"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["tts_router"]

@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install tooling
-        run: pip install ruff pytest
+      - name: Install package and tooling
+        run: pip install -e . ruff pytest
       - name: Lint
         run: ruff check .
       - name: Unit tests (logic only, no models)

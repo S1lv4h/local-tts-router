@@ -39,8 +39,14 @@ tts_router/
   judge.py      # Whisper round-trip CER, the language-agnostic quality gate
   router.py     # best-of-N across backends, keep the lowest-CER candidate
 examples/run.py # end-to-end demo + scoreboard
+tests/          # unit tests for the CER metric and routing logic
 sample_lines.txt
 ```
+
+CI (GitHub Actions) lints and runs the logic tests on every push. The tests
+exercise the metric and the routing/selection behaviour with fake backends,
+so they need no models and run in seconds; the real engines are exercised by
+`examples/run.py` locally.
 
 ## Run it
 

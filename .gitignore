@@ -1,4 +1,5 @@
 out/
+*.log
 *.wav
 *.onnx
 __pycache__/

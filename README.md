@@ -85,6 +85,20 @@ The best-of-N is doing real work: on the Spanish and French lines it discards th
 weaker candidates and keeps the lowest-CER one. Adding a second engine is a
 one-line change, and it joins the same race and scoreboard.
 
+## Hear the gate work
+
+`samples/` holds kept-vs-discarded pairs from the run above, same sentence, same
+model, different seeds. The gate caught the difference without anyone listening:
+
+| line | kept | discarded |
+|------|------|-----------|
+| en, "The quick brown fox..." | [CER 0.00](samples/en_kept_cer0.00.wav) | [CER 0.07](samples/en_discarded_cer0.07.wav) |
+| es, "El rápido zorro..." | [CER 0.02](samples/es_kept_cer0.02.wav) | [CER 0.08](samples/es_discarded_cer0.08.wav) |
+
+Download and listen to the English pair: the discarded candidate has an audible
+glitch the winner doesn't. That is the point: the judge hears it so you don't
+have to. (Audio generated with Meta MMS-TTS from public-domain text.)
+
 ## Notes
 
 - **Data safety:** ships only public models and public-domain sentences. For the
@@ -92,5 +106,9 @@ one-line change, and it joins the same race and scoreboard.
   or third-party is included or committed.
 - **Extending it:** adding a backend is one small class implementing `synth()`;
   swapping the judge for speaker-similarity or a MOS proxy is a drop-in.
-- Built by Rodney Woods. A distillation of on-device, multi-model speech work
-  from a larger offline speech platform.
+- **Development:** designed and built by Rodney Woods, developed with AI-assisted
+  tooling, the same way I build production systems: generative output, human
+  architecture, and everything gated by tests, CI, and measured evaluation
+  before it ships. This repo practices the pattern it demonstrates.
+- A distillation of on-device, multi-model speech work from a larger offline
+  speech platform.

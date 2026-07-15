@@ -15,6 +15,13 @@ This is a small, self-contained demonstration of a pattern I built at production
 scale for a full offline speech platform. It uses only public models and
 public-domain text, no proprietary or community data.
 
+## Write-ups
+
+Two field notes explain the thinking behind this repo in depth:
+[the round-trip CER gate](https://rodwoods.dev/posts/round-trip-cer/) (why and how), and
+[the stale-judge incident](https://rodwoods.dev/posts/the-judge-was-stale/) (what happens
+when the judge model quietly ages).
+
 ## Why it's structured this way
 
 Modern on-device speech products don't ship one TTS model, they ship a *stack*
